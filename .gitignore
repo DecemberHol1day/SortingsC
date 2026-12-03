@@ -70,4 +70,4 @@ Makefile.Debug
 Makefile.Release
 
 # GitKraken
-.qmake.stash
+qmake.stash
