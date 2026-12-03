@@ -68,4 +68,9 @@ release/
 Makefile
 Makefile.Debug
 Makefile.Release
+<<<<<<< HEAD
+=======
+
+# GitKraken
+>>>>>>> df25032 (добавил stash в gitignore)
 .qmake.stash
