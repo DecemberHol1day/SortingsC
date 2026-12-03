@@ -5,7 +5,6 @@
 
 #include "sortings.h"
 
-
 typedef void (*SortFunc)(int*, int); // Тип для указателя на функцию сортировки
 
 int main() {
@@ -91,6 +90,15 @@ int main() {
 
     printf("\nCount of elements: %d\nRange: from %d to %d\n\n", count, min_val, max_val);
 
+    // Вывод исходного массива, если он небольшой (до 120 элементов)
+    if (count < 120) {
+        printf("Original array: ");
+        for (int i = 0; i < count; i++) {
+            printf("%d ", source[i]);
+        }
+        printf("\n\n");
+    }
+
     // Запуск выбранных сортировок
     for (int i = 0; i < chosen_count; i++) {
         int idx = chosen[i];
@@ -112,6 +120,16 @@ int main() {
 
         // Вывод результатов
         printf("%s\n", sort_names[idx]);
+        
+        // Вывод отсортированного массива, если он небольшой (до 120 элементов)
+        if (count < 120) {
+            printf("Sorted array: ");
+            for (int j = 0; j < count; j++) {
+                printf("%d ", copy[j]);
+            }
+            printf("\n");
+        }
+        
         printf("Status: %s\n", is_sorted(copy, count) ? "OK (sorted)" : "FAILED");
         printf("Duration: %.6f sec.\n\n", time_spent);
 
