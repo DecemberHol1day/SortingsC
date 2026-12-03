@@ -50,7 +50,6 @@ void exchange_sort(int *mass, int size) {
                 mass[j] = mass[j - 1];
                 mass[j - 1] = tmp;
             } else {
-                break;                            // Встал на место
             }
         }
     }
