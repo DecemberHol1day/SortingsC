@@ -68,3 +68,6 @@ release/
 Makefile
 Makefile.Debug
 Makefile.Release
+
+# GitKraken
+.qmake.stash
