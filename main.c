@@ -78,15 +78,37 @@ int main() {
     int chosen[10];        // Массив для выбранных сортировок
     int chosen_count = 0;  // Сколько сортировок выбрано
     int input_num;         // Текущее введённое число
+    int c;                 // Для чтения символов
 
-    while (scanf("%d", &input_num) == 1) {
-        if (input_num >= 1 && input_num <= total_sorts) {
-            chosen[chosen_count++] = input_num - 1; // Сохраняем индекс (0..4)
+    while ((c = getchar()) != '\n' && c != EOF); 
+
+    while (1) {
+        int result = scanf("%d", &input_num); // Пытаемся прочитать число
+        
+        if (result == 1) {
+            // Число прочитано успешно — обрабатываем
+            if (input_num >= 1 && input_num <= total_sorts) {
+                // Защита от переполнения
+                if (chosen_count < 10) {
+                    chosen[chosen_count++] = input_num - 1;
+                } else {
+                    printf("Warning: too many sortings, %d skipped\n", input_num);
+                }
+            } else {
+                printf("Warning: %d skipped\n", input_num);
+            }
+            
+            c = getchar();
+            if (c == '\n' || c == EOF) {
+                break; 
+            }
         } else {
-            printf("Warning: %d skipped\n", input_num);
+            c = getchar();
+            if (c == '\n' || c == EOF) {
+                break; 
+            }
+            printf("Warning: invalid input, skipped\n");
         }
-        int c = getchar();
-        if (c == '\n' || c == EOF) break;
     }
 
     if (chosen_count == 0) {
