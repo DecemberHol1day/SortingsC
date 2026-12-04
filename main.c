@@ -17,7 +17,12 @@ int main() {
         exchange_sort,
         insertion_sort,
         selection_sort,
-        merge_sort
+        merge_sort,
+        simplest_sort_decreasing,
+        exchange_sort_decreasing,
+        insertion_sort_decreasing,
+        selection_sort_decreasing,
+        merge_sort_decreasing
     };
 
     // Названия сортировок для вывода на экран
@@ -26,7 +31,12 @@ int main() {
         "Exchange sort",
         "Insertion sort",
         "Selection sort",
-        "Merge sort"
+        "Merge sort",
+        "Simplest sort decreasing",
+        "Exchange sort decreasing",
+        "Insertion sort decreasing",
+        "Selection sort decreasing",
+        "Merge sort decreasing"
     };
 
     const int total_sorts = sizeof(sort_funcs) / sizeof(sort_funcs[0]); // Всего сортировок (5)
@@ -190,7 +200,19 @@ int main() {
             printf("\n");
         }
 
+<<<<<<< HEAD
         printf("Status: %s\n", is_sorted(copy, count) ? "OK (sorted)" : "FAILED");
+=======
+        int ok;  // переменная для результата проверки
+
+        if (idx >= 0 && idx <= 4) {          // индексы 0-4 - сортировки по возрастанию
+            ok = is_sorted(copy, count);
+        } else {                             // индексы 5-9 — сортировки по убыванию
+            ok = is_sorted_decreasing(copy, count);
+        }
+
+        printf("Status: %s\n", ok ? "OK (sorted)" : "FAILED");
+>>>>>>> 74e65f9 (Добавление сортировки по убыванию, изменение Readme)
         printf("Duration: %.6f sec.\n\n", time_spent);
 
         free(copy); // освобождении память 

@@ -21,6 +21,11 @@
 | 3 | Сортировка вставками | `insertion_sort` | O(n²) |
 | 4 | Сортировка выбором | `selection_sort` | O(n²) |
 | 5 | Сортировка слиянием | `merge_sort` | O(n log n) |
+| 6 | Простейшая сортировка - по убыванию | `simplest_sort_decreasing` | O(n³) |
+| 7 | Обменная сортировка - по убыванию | `exchange_sort_decreasing` | O(n²) |
+| 8 | Сортировка вставками - по убыванию | `insertion_sort_decreasing` | O(n²) |
+| 9 | Сортировка выбором - по убыванию | `selection_sort_decreasing` | O(n²) |
+| 10 | Сортировка слиянием - по убыванию | `merge_sort_decreasing` | O(n log n) |
 
 ## Типы массивов
 
@@ -72,6 +77,7 @@ SortingsC/
 ### Пример работы
 
 ```
+<<<<<<< HEAD
 Array type: Reverse order
 
 Count of elements: 5
@@ -81,16 +87,39 @@ Original array: 25 24 23 22 21
 
 Exchange sort
 Sorted array: 21 22 23 24 25
+=======
+Count of elements: 8
+Range: from -50 to 50
+
+Original array: -13 17 -17 -41 5 21 -6 25
+
+Simplest sort
+Sorted array: -41 -17 -13 -6 5 17 21 25
+>>>>>>> 74e65f9 (Добавление сортировки по убыванию, изменение Readme)
 Status: OK (sorted)
 Duration: 0.000000 sec.
 
 Insertion sort
+<<<<<<< HEAD
 Sorted array: 21 22 23 24 25
 Status: OK (sorted)
 Duration: 0.000000 sec.
 
 Selection sort
 Sorted array: 21 22 23 24 25
+=======
+Sorted array: -41 -17 -13 -6 5 17 21 25
+Status: OK (sorted)
+Duration: 0.000000 sec.
+
+Simplest sort decreasing
+Sorted array: 25 21 17 5 -6 -13 -17 -41
+Status: OK (sorted)
+Duration: 0.000000 sec.
+
+Insertion sort decreasing
+Sorted array: 25 21 17 5 -6 -13 -17 -41
+>>>>>>> 74e65f9 (Добавление сортировки по убыванию, изменение Readme)
 Status: OK (sorted)
 Duration: 0.000000 sec.
 ```
