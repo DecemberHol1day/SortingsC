@@ -21,6 +21,11 @@
 | 3 | Сортировка вставками | `insertion_sort` | O(n²) |
 | 4 | Сортировка выбором | `selection_sort` | O(n²) |
 | 5 | Сортировка слиянием | `merge_sort` | O(n log n) |
+| 6 | Простейшая сортировка - по убыванию | `simplest_sort_decreasing` | O(n³) |
+| 7 | Обменная сортировка - по убыванию | `exchange_sort_decreasing` | O(n²) |
+| 8 | Сортировка вставками - по убыванию | `insertion_sort_decreasing` | O(n²) |
+| 9 | Сортировка выбором - по убыванию | `selection_sort_decreasing` | O(n²) |
+| 10 | Сортировка слиянием - по убыванию | `merge_sort_decreasing` | O(n log n) |
 
 ## Состав репозитория
 ```
@@ -55,32 +60,30 @@ SortingsC/
 ### Пример работы
 
 ```
-Enter count of elements: 8
-Enter minimum value: -50
-Enter maximum value: 50
-
-Select sortings (1-5) separated by space (Enter to finish):
-1. Simplest sort
-2. Exchange sort
-3. Insertion sort
-4. Selection sort
-5. Merge sort
-1 5
-
 Count of elements: 8
 Range: from -50 to 50
 
-Original array: -21 34 -5 12 0 47 -9 15
+Original array: -13 17 -17 -41 5 21 -6 25
 
 Simplest sort
-Sorted array: -21 -9 -5 0 12 15 34 47
+Sorted array: -41 -17 -13 -6 5 17 21 25
 Status: OK (sorted)
-Duration: 0.000015 sec.
+Duration: 0.000000 sec.
 
-Merge sort
-Sorted array: -21 -9 -5 0 12 15 34 47
+Insertion sort
+Sorted array: -41 -17 -13 -6 5 17 21 25
 Status: OK (sorted)
-Duration: 0.000004 sec.
+Duration: 0.000000 sec.
+
+Simplest sort decreasing
+Sorted array: 25 21 17 5 -6 -13 -17 -41
+Status: OK (sorted)
+Duration: 0.000000 sec.
+
+Insertion sort decreasing
+Sorted array: 25 21 17 5 -6 -13 -17 -41
+Status: OK (sorted)
+Duration: 0.000000 sec.
 ```
 
 ## Технические детали
