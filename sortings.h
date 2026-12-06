@@ -15,15 +15,15 @@ void insertion_sort(int *mass, int size);
 void selection_sort(int *mass, int size);
 void merge_sort(int *mass, int size);
 
-//  прототипы вспомогательных функций
+// Прототип проверки сортировки
 int is_sorted(int *mass, int size);
 
-// отсортирован ли массив?
+// Проверка: отсортирован ли массив по возрастанию?
 int is_sorted(int *mass, int size) {
-    for (int i = 0; i + 1 < size; i++) {
-        if (mass[i] > mass[i + 1]) return 0;        // нашли нарушение
+    for (int i = 0; i + 1 < size; i++) {          // Проходим по парам
+        if (mass[i] > mass[i + 1]) return 0;      // Нарушение порядка
     }
-    return 1;                                       // всё в порядке
+    return 1;                                     // Всё в порядке
 }
 //==============ПО ВОЗВРАСТАНИЮ====================================================
 // 1.2 Простейшая сортировка
@@ -122,27 +122,27 @@ void merge_sort(int *mass, int size) {            // Основная функц
 =======
 void merge_sort_recursive(int *a, int *b, int l, int r) {
     if (l < r) {
-        int c = (l + r) / 2;
-        merge_sort_recursive(b, a, l, c);
-        merge_sort_recursive(b, a, c + 1, r);
+        int c = (l + r) / 2;                      // Середина
+        merge_sort_recursive(b, a, l, c);         // Сортируем левую часть
+        merge_sort_recursive(b, a, c + 1, r);     // Сортируем правую часть
         int i = l;
         int j = c + 1;
         int k = l;
-        while (i <= c && j <= r) {
+        while (i <= c && j <= r) {                // Слияние
             if (b[i] <= b[j]) {
-                a[k++] = b[i++];
+                a[k++] = b[i++];                  // Берём из левой
             } else {
-                a[k++] = b[j++];
+                a[k++] = b[j++];                  // Берём из правой
             }
         }
-        while (i <= c) { a[k++] = b[i++]; }
-        while (j <= r) { a[k++] = b[j++]; }
+        while (i <= c) { a[k++] = b[i++]; }       // Остатки левой
+        while (j <= r) { a[k++] = b[j++]; }       // Остатки правой
     }
 }
 
-void merge_sort(int *mass, int size) {
-    if (mass == NULL || size < 2) return;
-    int *temp = (int*)malloc(size * sizeof(int));
+void merge_sort(int *mass, int size) {            // Основная функция
+    if (mass == NULL || size < 2) return;         // Проверка/защита
+    int *temp = (int*)malloc(size * sizeof(int)); // Вспомогательный массив
     if (temp == NULL) return;
     memcpy(temp, mass, size * sizeof(int));
     merge_sort_recursive(mass, temp, 0, size - 1);
