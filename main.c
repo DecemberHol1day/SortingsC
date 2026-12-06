@@ -140,7 +140,7 @@ int main() {
             source[i] = min_val + (i % (max_val - min_val + 1));
         }
         // Делаем несколько перестановок
-        for (int k = 0; k < count / 10; k++) {
+        for (int k = 0; k < count / 10 + 1; k++) {
             int i = rand() % count;
             int j = rand() % count;
             int tmp = source[i];
