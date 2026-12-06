@@ -16,12 +16,7 @@ int main() {
         exchange_sort,
         insertion_sort,
         selection_sort,
-        merge_sort,
-        simplest_sort_decreasing,
-        exchange_sort_decreasing,
-        insertion_sort_decreasing,
-        selection_sort_decreasing,
-        merge_sort_decreasing
+        merge_sort
     };
 
     // Названия сортировок для вывода
@@ -30,12 +25,7 @@ int main() {
         "Exchange sort",
         "Insertion sort",
         "Selection sort",
-        "Merge sort",
-        "Simplest sort decreasing",
-        "Exchange sort decreasing",
-        "Insertion sort decreasing",
-        "Selection sort decreasing",
-        "Merge sort decreasing"
+        "Merge sort"
     };
 
     const int total_sorts = sizeof(sort_funcs) / sizeof(sort_funcs[0]);
@@ -66,6 +56,18 @@ int main() {
         return 1;
     }
 
+    // Выбор типа массива
+    printf("\nSelect array type:\n");
+    printf("1. Random\n");
+    printf("2. Reverse order\n");
+    printf("3. Almost sorted\n");
+    printf("Enter type (1-3): ");
+    int array_type;
+    if (scanf("%d", &array_type) != 1 || array_type < 1 || array_type > 3) {
+        printf("Input error!\n");
+        return 1;
+    }
+
     // Выбор сортировок
     printf("\nSelect sortings (1-%d) separated by space (Enter to finish):\n", total_sorts);
     for (int i = 0; i < total_sorts; i++) {
@@ -91,12 +93,41 @@ int main() {
         return 1;
     }
 
-    // Создание исходного массива
-    int *source = create_random_array(count, min_val, max_val);
+    // Создание массива
+    int *source = (int*)malloc(count * sizeof(int));
     if (source == NULL) {
         printf("Memory allocation error!\n");
         return 1;
     }
+
+    if (array_type == 1) {
+        // Случайный порядок
+        for (int i = 0; i < count; i++) {
+            source[i] = rand() % (max_val - min_val + 1) + min_val;
+        }
+    } else if (array_type == 2) {
+        // Обратный порядок (от большего к меньшему)
+        for (int i = 0; i < count; i++) {
+            source[i] = max_val - (i % (max_val - min_val + 1));
+        }
+    } else {
+        // Почти отсортированный
+        for (int i = 0; i < count; i++) {
+            source[i] = min_val + (i % (max_val - min_val + 1));
+        }
+        // Делаем несколько перестановок
+        for (int k = 0; k < count / 10; k++) {
+            int i = rand() % count;
+            int j = rand() % count;
+            int tmp = source[i];
+            source[i] = source[j];
+            source[j] = tmp;
+        }
+    }
+
+    // Вывод типа массива (теперь после создания)
+    const char *type_names[] = {"", "Random", "Reverse order", "Almost sorted"};
+    printf("\nArray type: %s\n", type_names[array_type]);
 
     printf("\nCount of elements: %d\nRange: from %d to %d\n\n", count, min_val, max_val);
 
@@ -140,15 +171,7 @@ int main() {
             printf("\n");
         }
 
-        int ok;  // переменная для результата проверки
-
-        if (idx >= 0 && idx <= 4) {          // индексы 0-4 - сортировки по возрастанию
-            ok = is_sorted(copy, count);
-        } else {                             // индексы 5-9 — сортировки по убыванию
-            ok = is_sorted_decreasing(copy, count);
-        }
-
-        printf("Status: %s\n", ok ? "OK (sorted)" : "FAILED");
+        printf("Status: %s\n", is_sorted(copy, count) ? "OK (sorted)" : "FAILED");
         printf("Duration: %.6f sec.\n\n", time_spent);
 
         free(copy);
