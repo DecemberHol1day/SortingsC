@@ -72,18 +72,25 @@ SortingsC/
 ### Пример работы
 
 ```
-Count of elements: 8
-Range: from -50 to 50
+Array type: Reverse order
 
-Original array: -13 17 -17 -41 5 21 -6 25
+Count of elements: 5
+Range: from 5 to 25
 
-Simplest sort
-Sorted array: -41 -17 -13 -6 5 17 21 25
+Original array: 25 24 23 22 21
+
+Exchange sort
+Sorted array: 21 22 23 24 25
 Status: OK (sorted)
 Duration: 0.000000 sec.
 
 Insertion sort
-Sorted array: -41 -17 -13 -6 5 17 21 25
+Sorted array: 21 22 23 24 25
+Status: OK (sorted)
+Duration: 0.000000 sec.
+
+Selection sort
+Sorted array: 21 22 23 24 25
 Status: OK (sorted)
 Duration: 0.000000 sec.
 ```
