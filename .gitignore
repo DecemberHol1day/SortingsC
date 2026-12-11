@@ -50,3 +50,22 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Скомпилированные файлы
+*.o
+*.exe
+sortings
+
+# Папки сборки и IDE
+build/
+debug/
+release/
+.qtcreator/
+.idea/
+.vscode/
+
+# Файлы сборки qmake
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
