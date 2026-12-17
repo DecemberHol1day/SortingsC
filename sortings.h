@@ -22,25 +22,38 @@ int is_sorted(int *mass, int size);
 int* CreateDArray(int sizeArray, int rangeA, int rangeB, int typeArray) {
     if (sizeArray <= 0 || rangeA > rangeB) return NULL;
 
-    int *arr = (int*)malloc(sizeArray * sizeof(int));
+    int *arr = (int*)malloc((size_t)sizeArray * sizeof(int));
     if (arr == NULL) return NULL;
 
-    int range = rangeB - rangeA + 1;
+    long long range = (long long)rangeB - (long long)rangeA + 1;
 
     if (typeArray == 0) {
-        // По возрастанию (ODERUP)
+        // ODERUP: по возрастанию, без зацикливания даже при count > range
         for (int i = 0; i < sizeArray; i++) {
-            arr[i] = rangeA + (i % range);
+            int v;
+            if (sizeArray == 1) {
+                v = rangeA;
+            } else {
+                v = rangeA + (int)((long long)i * (range - 1) / (sizeArray - 1));
+            }
+            arr[i] = v;
         }
     } else if (typeArray == 1) {
-        // По убыванию (ODERDOWN)
+        // ODERDOWN: по убыванию, без зацикливания
         for (int i = 0; i < sizeArray; i++) {
-            arr[i] = rangeB - (i % range);
+            int v;
+            if (sizeArray == 1) {
+                v = rangeB;
+            } else {
+                v = rangeB - (int)((long long)i * (range - 1) / (sizeArray - 1));
+            }
+            arr[i] = v;
         }
     } else {
-        // Случайный (RANDOM)
+        // RANDOM: случайные значения в диапазоне [rangeA, rangeB]
         for (int i = 0; i < sizeArray; i++) {
-            arr[i] = rand() % range + rangeA;
+            long long r = (long long)rand() % range;
+            arr[i] = (int)(r + rangeA);
         }
     }
     return arr;
@@ -141,9 +154,9 @@ void merge_sort_recursive(int *a, int *b, int l, int r) {
 
 void merge_sort(int *mass, int size) {
     if (mass == NULL || size < 2) return;
-    int *temp = (int*)malloc(size * sizeof(int));
+    int *temp = (int*)malloc((size_t)size * sizeof(int));
     if (temp == NULL) return;
-    memcpy(temp, mass, size * sizeof(int));
+    memcpy(temp, mass, (size_t)size * sizeof(int));
     merge_sort_recursive(mass, temp, 0, size - 1);
     free(temp);
 }

@@ -1,4 +1,3 @@
-#include <iostream>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -27,15 +26,13 @@ struct DataSort
 // field: 1 - nameSort, 2 - type, 3 - size, 4 - time
 void SortInfoTab(DataSort *tab, int *masIX, int size, int field)
 {
-    // Заполняем индексы
     for (int i = 0; i < size; i++) {
         masIX[i] = i;
     }
 
-    // Пузырьковая сортировка индексов по выбранному полю
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < size - 1; i++)
     {
-        for (int j = 0; j < size - 1; j++)
+        for (int j = 0; j < size - 1 - i; j++)
         {
             int a = masIX[j];
             int b = masIX[j + 1];
@@ -76,7 +73,7 @@ typedef void (*SortFunc)(int*, int);
 
 int main()
 {
-    srand(time(NULL));
+    srand((unsigned int)time(NULL));
 
     SortFunc sort_funcs[] = {
         simplest_sort,
@@ -94,7 +91,7 @@ int main()
         "Merge sort"
     };
 
-    const int total_sorts = sizeof(sort_funcs) / sizeof(sort_funcs[0]);
+    const int total_sorts = (int)(sizeof(sort_funcs) / sizeof(sort_funcs[0]));
 
     int count, min_val, max_val, typeInput;
 
@@ -133,7 +130,11 @@ int main()
         return 1;
     }
 
-    // Выбор сортировок
+    // Сброс остатка строки после последнего scanf,
+    // чтобы fgets прочитал именно строку с выбором сортировок
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) { }
+
     printf("\nSelect sortings (1-%d) separated by space (Enter to finish):\n", total_sorts);
     for (int i = 0; i < total_sorts; i++) {
         printf("%d. %s\n", i + 1, sort_names[i]);
@@ -141,24 +142,37 @@ int main()
 
     int chosen[10];
     int chosen_count = 0;
-    int input_num, c;
 
-    while ((c = getchar()) != '\n' && c != EOF);
+    // Читаем строку целиком — пробел перед Enter больше не «зависает»
+    char line[1024];
+    if (fgets(line, sizeof(line), stdin) == NULL) {
+        printf("Input error!\n");
+        free(source);
+        return 1;
+    }
 
-    while (1) {
-        int result = scanf("%d", &input_num);
-        if (result == 1) {
-            if (input_num >= 1 && input_num <= total_sorts) {
-                if (chosen_count < 10) {
-                    chosen[chosen_count++] = input_num - 1;
-                }
-            }
-            c = getchar();
-            if (c == '\n' || c == EOF) break;
-        } else {
-            c = getchar();
-            if (c == '\n' || c == EOF) break;
+    char *p = line;
+    while (*p) {
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') p++;
+        if (*p == '\0') break;
+
+        char *end;
+        long val = strtol(p, &end, 10);
+        if (end == p) {
+            // Не число — пропускаем символ и идём дальше
+            p++;
+            continue;
         }
+        if (val >= 1 && val <= total_sorts) {
+            if (chosen_count < 10) {
+                chosen[chosen_count++] = (int)val - 1;
+            } else {
+                printf("Warning: too many sortings, %ld skipped\n", val);
+            }
+        } else {
+            printf("Warning: %ld skipped\n", val);
+        }
+        p = end;
     }
 
     if (chosen_count == 0) {
@@ -175,20 +189,19 @@ int main()
     for (int i = 0; i < chosen_count; i++) {
         int idx = chosen[i];
 
-        int *copy = (int*)malloc(count * sizeof(int));
+        int *copy = (int*)malloc((size_t)count * sizeof(int));
         if (copy == NULL) {
             printf("Memory allocation error!\n");
             free(source);
             return 1;
         }
-        memcpy(copy, source, count * sizeof(int));
+        memcpy(copy, source, (size_t)count * sizeof(int));
 
         clock_t start = clock();
         sort_funcs[idx](copy, count);
         clock_t end = clock();
         double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
 
-        // Заполняем строку информационной таблицы
         strncpy(InfoTab[tabSize].nameSort, sort_names[idx], 99);
         InfoTab[tabSize].nameSort[99] = '\0';
         InfoTab[tabSize].type = (TypeOderData)typeInput;
@@ -204,7 +217,6 @@ int main()
         free(copy);
     }
 
-    // Сортируем и выводим информационную таблицу, например, по времени (field = 4)
     int sortField;
     printf("\nSort table by field (1-Name, 2-Type, 3-Size, 4-Time): ");
     if (scanf("%d", &sortField) != 1 || sortField < 1 || sortField > 4) {
